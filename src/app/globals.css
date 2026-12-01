@@ -1,93 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #eef2f9;
-  --text-primary: #0b101b;
-  --text-secondary: #3b4456;
-  --text-tertiary: #5a657a;
-  --accent: #0066cc;
-  --accent-soft: rgba(0, 102, 204, 0.12);
-  --signal: #d93f26;
+  /* SpaceDesign-inspired 90:10 Architectural Neutral + Cobalt Accent */
+  --bg-base: #fafafa;
+  --surface: #ffffff;
+  --surface-soft: #f2f3f5;
+  --surface-hover: #e6e8ec;
+  --line: rgba(24, 24, 24, 0.08);
+  --line-strong: rgba(24, 24, 24, 0.14);
+  --dot-color: rgba(24, 24, 24, 0.065);
 
-  /* iOS 27 Liquid Glass — Light Mode (Refined Crystal at rest) */
-  --glass-bg: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.42) 100%
-  );
-  --glass-bg-hover: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.56) 100%
-  );
-  /* Visibly Deeper Smoked Sapphire Liquid Glass when clicked/active */
-  --glass-bg-active: linear-gradient(
-    152deg,
-    rgba(202, 220, 248, 0.9) 0%,
-    rgba(176, 200, 238, 0.84) 100%
-  );
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --glass-border-hover: rgba(255, 255, 255, 0.96);
-  --glass-border-active: rgba(0, 102, 204, 0.42);
-  --glass-inset: inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
-    inset 1px 0 0.5px rgba(255, 255, 255, 0.58),
-    inset 0 -1px 0 rgba(15, 28, 56, 0.05);
-  --glass-inset-active: inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
-    inset 0 -1.5px 3px rgba(10, 32, 74, 0.14);
-  --glass-shadow: 0 1px 2px rgba(15, 28, 56, 0.04),
-    0 10px 28px -10px rgba(15, 28, 56, 0.1),
-    0 24px 48px -24px rgba(15, 28, 56, 0.08);
-  --glass-shadow-hover: 0 2px 4px rgba(15, 28, 56, 0.05),
-    0 16px 36px -12px rgba(15, 28, 56, 0.14),
-    0 28px 54px -24px rgba(15, 28, 56, 0.1);
-  --glass-shadow-active: 0 2px 6px rgba(0, 102, 204, 0.1),
-    0 18px 42px -12px rgba(15, 35, 75, 0.22),
-    0 0 0 1px rgba(0, 102, 204, 0.12);
-  --sheen-color: rgba(255, 255, 255, 0.48);
+  --text-primary: #181818;
+  --text-secondary: #6a6a6a;
+  --text-tertiary: #8a8a8a;
+  --accent: #0055ff;
+  --accent-soft: rgba(0, 85, 255, 0.08);
+  --signal: #e5484d;
+
+  /* Architectural Surface Tokens (backward-compatible across all subpages) */
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg-hover: #ffffff;
+  --glass-bg-active: #ffffff;
+  --glass-border: rgba(24, 24, 24, 0.08);
+  --glass-border-hover: rgba(24, 24, 24, 0.16);
+  --glass-border-active: rgba(0, 85, 255, 0.35);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-inset-active: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 1px 2px rgba(24, 24, 24, 0.03),
+    0 8px 24px -12px rgba(24, 24, 24, 0.06);
+  --glass-shadow-hover: 0 2px 6px rgba(24, 24, 24, 0.04),
+    0 14px 32px -12px rgba(24, 24, 24, 0.1);
+  --glass-shadow-active: 0 2px 8px rgba(0, 85, 255, 0.08),
+    0 16px 36px -12px rgba(24, 24, 24, 0.1),
+    0 0 0 1px rgba(0, 85, 255, 0.12);
+  --sheen-color: rgba(24, 24, 24, 0.03);
 }
 
 .dark {
-  --bg-base: #060911;
-  --text-primary: #f6f8fd;
-  --text-secondary: #b6c0d4;
-  --text-tertiary: #8d99b0;
-  --accent: #52a8ff;
-  --accent-soft: rgba(82, 168, 255, 0.18);
-  --signal: #ff7159;
+  --bg-base: #0b0c0e;
+  --surface: #131519;
+  --surface-soft: #1b1e24;
+  --surface-hover: #242830;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --dot-color: rgba(255, 255, 255, 0.065);
 
-  /* iOS 27 Liquid Glass — Dark Mode (Translucent Luminous Crystal at rest) */
-  --glass-bg: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.032) 100%
-  );
-  --glass-bg-hover: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.135) 0%,
-    rgba(255, 255, 255, 0.058) 100%
-  );
-  /* Visibly Deeper Nocturnal Obsidian-Sapphire Glass when clicked/active */
-  --glass-bg-active: linear-gradient(
-    152deg,
-    rgba(20, 36, 68, 0.86) 0%,
-    rgba(9, 16, 32, 0.92) 100%
-  );
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-border-hover: rgba(255, 255, 255, 0.26);
-  --glass-border-active: rgba(114, 186, 255, 0.52);
-  --glass-inset: inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
-    inset 1px 0 0.5px rgba(255, 255, 255, 0.09),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
-  --glass-inset-active: inset 0 1px 0.5px rgba(172, 216, 255, 0.38),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.58);
+  --text-primary: #f4f5f7;
+  --text-secondary: #8e95a2;
+  --text-tertiary: #6a717f;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --signal: #ff6b6b;
+
+  --glass-bg: rgba(19, 21, 25, 0.92);
+  --glass-bg-hover: #171a20;
+  --glass-bg-active: #181c23;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.16);
+  --glass-border-active: rgba(59, 130, 246, 0.42);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --glass-inset-active: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
-    0 12px 32px -12px rgba(0, 0, 0, 0.56);
-  --glass-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.42),
-    0 18px 40px -12px rgba(0, 0, 0, 0.68);
-  --glass-shadow-active: 0 4px 12px rgba(0, 0, 0, 0.5),
-    0 22px 48px -12px rgba(0, 0, 0, 0.84),
-    0 0 0 1px rgba(82, 168, 255, 0.16);
-  --sheen-color: rgba(148, 204, 255, 0.14);
+    0 10px 28px -12px rgba(0, 0, 0, 0.5);
+  --glass-shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.42),
+    0 18px 38px -12px rgba(0, 0, 0, 0.62);
+  --glass-shadow-active: 0 4px 12px rgba(0, 0, 0, 0.48),
+    0 20px 44px -12px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(59, 130, 246, 0.16);
+  --sheen-color: rgba(255, 255, 255, 0.04);
 }
 
 @layer base {
@@ -114,17 +94,15 @@
     color: #ffffff;
   }
 
-  /* Astryx-aligned >=3:1 keyboard focus ring, silent on mouse clicks */
   :focus-visible {
-    outline: 2.5px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
 
 /*
- * Zero-jank GPU-precomposited Apple iOS 27 Luminous Mesh Backdrop.
- * Uses pure static multi-stop radial gradients instead of animated filter: blur(84px)
- * so frosted glass cards maintain locked 60/120fps scrolling & interactions.
+ * SpaceDesign-inspired Architectural Micro Dot-Matrix Canvas (24px × 24px).
+ * Clean, calm, zero muddy gradients — lets real logos and typography breathe.
  */
 .ambient-canvas {
   position: fixed;
@@ -132,56 +110,37 @@
   z-index: 0;
   pointer-events: none;
   background-color: var(--bg-base);
-  background-image:
-    radial-gradient(62% 54% at 10% 8%, rgba(86, 164, 255, 0.34) 0%, rgba(86, 164, 255, 0.08) 46%, transparent 72%),
-    radial-gradient(54% 48% at 90% 14%, rgba(255, 146, 114, 0.28) 0%, rgba(255, 178, 134, 0.07) 48%, transparent 72%),
-    radial-gradient(60% 52% at 54% 88%, rgba(142, 120, 255, 0.24) 0%, rgba(92, 198, 255, 0.06) 48%, transparent 74%),
-    radial-gradient(45% 40% at 76% 56%, rgba(124, 196, 255, 0.16) 0%, transparent 68%);
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dark .ambient-canvas {
-  background-image:
-    radial-gradient(60% 52% at 12% 10%, rgba(36, 118, 255, 0.32) 0%, rgba(20, 152, 240, 0.08) 48%, transparent 72%),
-    radial-gradient(52% 46% at 88% 16%, rgba(235, 86, 62, 0.2) 0%, rgba(164, 72, 224, 0.08) 48%, transparent 72%),
-    radial-gradient(58% 50% at 50% 88%, rgba(96, 76, 240, 0.26) 0%, rgba(24, 136, 228, 0.06) 50%, transparent 74%);
-}
-
-/* Tactile ultra-fine machined optical grain */
 .ambient-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.dark .ambient-grain {
-  opacity: 0.036;
+  display: none;
 }
 
 @layer components {
-  /*
-   * Core iOS 27 Liquid Glass Surface (translucent crystal at rest).
-   * Intentionally does NOT transition `transform` so Framer Motion springs never conflict.
-   */
   .glass-surface {
     background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(185%);
-    -webkit-backdrop-filter: blur(20px) saturate(185%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow), var(--glass-inset);
     transition:
-      border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-surface-interactive {
     transition:
-      border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (hover: hover) {
@@ -193,19 +152,17 @@
     }
   }
 
-  /* Deepened Liquid Glass (clicked, expanded, focused, active) */
   .glass-active {
     background: var(--glass-bg-active);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border-active);
     box-shadow: var(--glass-shadow-active), var(--glass-inset-active);
     transition:
-      border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Optical Specular Cursor Sheen (desktop pointer hover, zero React re-renders) */
   .glass-sheen {
     position: relative;
   }
@@ -218,30 +175,25 @@
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-      320px circle at var(--mx, 50%) var(--my, 50%),
+      280px circle at var(--mx, 50%) var(--my, 50%),
       var(--sheen-color),
-      transparent 68%
+      transparent 70%
     );
-    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Pill Capsule */
   .glass-pill {
-    background: var(--glass-bg);
-    backdrop-filter: blur(18px) saturate(185%);
-    -webkit-backdrop-filter: blur(18px) saturate(185%);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-inset);
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
   }
 
-  /* Buttery 120fps CSS Grid Accordion (zero layout-reflow stutter) */
   .accordion-grid {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
-      grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .accordion-grid[data-open="true"] {
@@ -253,6 +205,28 @@
     overflow: hidden;
     min-height: 0;
   }
+
+  /* Architectural Gallery Card (matches SpaceDesign Skills / Plaza cards) */
+  .studio-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(24, 24, 24, 0.025);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .studio-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: 0 12px 30px -14px rgba(24, 24, 24, 0.12);
+    }
+    .dark .studio-card:hover {
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65);
+    }
+  }
 }
 
 @media (hover: hover) {
@@ -261,64 +235,93 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .accordion-grid,
-  .glass-surface-interactive {
-    transition-duration: 0.01ms !important;
-    transform: none !important;
-  }
-  .cosmos-radial-tile {
-    animation: none !important;
-    opacity: 0.78 !important;
-    transform: translate3d(var(--mid-x, 0px), var(--mid-y, 0px), 0)
-      rotate(var(--rot-mid, 0deg)) scale(0.95) !important;
-  }
+/*
+ * SpaceDesign True 3D Z-Axis Depth Fly-Out Animation:
+ * Cards emerge from deep Z-space (-1360px) through the central fog veil,
+ * accelerate naturally via CSS perspective (1120px), and glide past the edges (+440px).
+ */
+.space-cosmos-stage {
+  perspective: 1120px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
 }
 
-/*
- * Cosmos-style continuous center-to-outward radial expansion:
- * Tiles emerge softly from the central luminous mist, expand radially outward
- * while gaining clarity and scale, and dissolve smoothly at the outer perimeter.
- */
-@keyframes cosmos-radial-expand {
+@keyframes space-fly {
   0% {
     opacity: 0;
-    transform: translate3d(var(--start-x, 0px), var(--start-y, 0px), 0)
-      rotate(var(--rot-start, 0deg)) scale(0.38);
+    transform: translate3d(var(--x0, 0px), var(--y0, 0px), -1360px)
+      rotate(var(--rot, 0deg));
   }
-  18% {
-    opacity: 0.35;
+  16% {
+    opacity: calc(var(--peak, 0.94) * 0.42);
   }
-  42% {
-    opacity: 0.92;
+  44% {
+    opacity: var(--peak, 0.94);
   }
   78% {
-    opacity: 0.88;
+    opacity: calc(var(--peak, 0.94) * 0.38);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--end-x, 0px), var(--end-y, 0px), 0)
-      rotate(var(--rot-end, 0deg)) scale(1.16);
+    transform: translate3d(var(--x1, 0px), var(--y1, 0px), 440px)
+      rotate(var(--rot, 0deg));
   }
 }
 
-.cosmos-radial-tile {
-  animation: cosmos-radial-expand var(--dur, 26s) cubic-bezier(0.22, 0.1, 0.25, 1)
-    var(--delay, 0s) infinite;
+.space-fly-tile {
+  animation: space-fly var(--dur, 24s) linear var(--delay, 0s) infinite;
   will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
-/* Refined Apple Optical Headline Highlight */
+@keyframes space-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.space-bob {
+  animation: space-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes pane-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pane-reveal {
+  animation: pane-reveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-grid,
+  .glass-surface-interactive,
+  .studio-card {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+  .space-fly-tile {
+    animation: none !important;
+    opacity: 0.8 !important;
+    transform: translate3d(var(--x-rest, 0px), var(--y-rest, 0px), -180px)
+      rotate(var(--rot, 0deg)) !important;
+  }
+  .space-bob {
+    animation: none !important;
+  }
+}
+
+/* Crisp Architectural Emphasis (No AI Rainbow Gradient) */
 .text-liquid-highlight {
-  background: linear-gradient(105deg, #0066cc 0%, #5856d6 52%, #d93f26 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dark .text-liquid-highlight {
-  background: linear-gradient(105deg, #64b5ff 0%, #a594ff 52%, #ff7a61 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }

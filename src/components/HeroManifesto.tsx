@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Layers, Clock, ChevronDown } from "lucide-react";
-import { CosmosStudioHero } from "@/components/CosmosStudioHero";
 import { InteractivePosterCompare } from "@/components/InteractivePosterCompare";
 import { useLiquidSheen } from "@/components/useLiquidSheen";
 import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
@@ -83,23 +82,35 @@ export function HeroManifesto() {
   };
 
   return (
-    <>
-      {/* 1. Cosmos-Inspired Interactive Floating Tool & AI Universe Hero */}
-      <CosmosStudioHero />
-
-      {/* 2. Liquid Glass Visual Showcase + Interactive Deepening Stages */}
-      <section
-        id="workflow-compare"
-        className="scroll-mt-24 px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-8"
-      >
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: APPLE_EASE }}
-            className="glass-surface rounded-[32px] p-3.5 sm:p-5"
+    <section
+      id="workflow-compare"
+      className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent)]">
+              WORKFLOW COMPARE
+            </p>
+            <h2 className="mt-1.5 text-[clamp(26px,3.4vw,38px)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--text-primary)]">
+              把 3 天作业压缩到 3 小时的实测对比
+            </h2>
+          </div>
+          <Link
+            href="/tutorials/poster-to-editable-psd-svg"
+            className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
           >
+            看完整展板转 PSD/SVG 教程 →
+          </Link>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: APPLE_EASE }}
+          className="studio-card rounded-[28px] p-4 sm:p-6"
+        >
           {/* 1. 1:1 Pointer-Following Draggable Before/After Visual Poster */}
           <InteractivePosterCompare />
 
@@ -253,9 +264,8 @@ export function HeroManifesto() {
               看完整展板转 PSD/SVG 教程 →
             </Link>
           </div>
-          </motion.div>
-        </div>
-      </section>
-    </>
+        </motion.div>
+      </div>
+    </section>
   );
 }
