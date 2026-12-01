@@ -10,7 +10,7 @@ import { MoveHorizontal, Layers, Type, Sparkles, Lock } from "lucide-react";
  */
 export function InteractivePosterCompare() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [percent, setPercent] = useState(56);
+  const [percent, setPercent] = useState(38);
   const [dragging, setDragging] = useState(false);
 
   const updateFromClientX = (clientX: number) => {

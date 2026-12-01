@@ -75,6 +75,9 @@
     scroll-behavior: smooth;
     background-color: var(--bg-base);
     color: var(--text-primary);
+    overflow-x: clip;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -86,7 +89,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100vw;
   }
 
   ::selection {
@@ -294,22 +298,22 @@
 @keyframes space-fly-mobile {
   0% {
     opacity: 0;
-    transform: translate3d(var(--x0, 0px), var(--y0, 0px), -920px)
+    transform: translate3d(var(--x0, 0px), var(--y0, 0px), -820px)
       rotate(var(--rot, 0deg)) scale(0.68);
   }
   20% {
-    opacity: calc(var(--peak, 0.9) * 0.35);
+    opacity: calc(var(--peak, 0.92) * 0.5);
   }
-  50% {
-    opacity: calc(var(--peak, 0.9) * 0.78);
+  52% {
+    opacity: calc(var(--peak, 0.92) * 0.9);
   }
-  82% {
-    opacity: calc(var(--peak, 0.9) * 0.3);
+  84% {
+    opacity: calc(var(--peak, 0.92) * 0.42);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--x1, 0px), var(--y1, 0px), 100px)
-      rotate(var(--rot, 0deg)) scale(0.76);
+    transform: translate3d(var(--x1, 0px), var(--y1, 0px), 120px)
+      rotate(var(--rot, 0deg)) scale(0.78);
   }
 }
 

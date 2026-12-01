@@ -76,6 +76,9 @@ export function CosmosStudioHero() {
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
 
   useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
     const id = window.setInterval(() => {
       setPlaceholderIndex((prev) => (prev + 1) % SEARCH_PLACEHOLDERS.length);
     }, 3600);
@@ -291,33 +294,43 @@ export function CosmosStudioHero() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Single Crisp Primary CTA + Fine Print (SpaceDesign Rhythm) */}
+        {/* Single Crisp Primary CTA + Fine Print (SpaceDesign Rhythm, no URL hash mutation) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.2, ease: APPLE_EASE }}
           className="mt-5 flex flex-col items-center"
         >
-          <a
-            href="#plaza"
+          <button
+            type="button"
+            onClick={() =>
+              document
+                .getElementById("plaza")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
             className="inline-flex h-11 items-center justify-center rounded-full bg-[var(--text-primary)] px-7 text-sm font-medium text-[var(--bg-base)] transition-all hover:-translate-y-px hover:opacity-90 active:scale-[0.98]"
           >
             免费探索软件与 AI 广场
-          </a>
-          <p className="mt-3 text-xs text-[var(--text-tertiary)]">
-            收录官方免费版 · 高校教育版 · 开源项目 · 支持 Win / macOS / Web
+          </button>
+          <p className="mt-3 max-w-[300px] text-balance text-xs leading-relaxed text-[var(--text-tertiary)] sm:max-w-none">
+            官方免费 · 教育版 · 开源 · Win / macOS / Web
           </p>
         </motion.div>
       </div>
 
-      {/* Bottom 40px Circular Scroll-Down Hint (Matches SpaceDesign) */}
-      <a
-        href="#plaza"
+      {/* Bottom 40px Circular Scroll-Down Hint (Matches SpaceDesign, no URL hash mutation) */}
+      <button
+        type="button"
+        onClick={() =>
+          document
+            .getElementById("plaza")
+            ?.scrollIntoView({ behavior: "smooth" })
+        }
         aria-label="向下浏览素材与工具广场"
         className="space-bob absolute bottom-7 left-1/2 z-20 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--text-secondary)] shadow-sm transition-colors hover:border-[var(--line-strong)] hover:text-[var(--text-primary)]"
       >
         <ChevronDown className="h-4 w-4" />
-      </a>
+      </button>
     </section>
   );
 }

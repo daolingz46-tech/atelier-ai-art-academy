@@ -325,18 +325,18 @@ export function StudioPlaza() {
           <div className="min-w-0 lg:col-span-9">
             <div
               key={activeTab}
-              className="pane-reveal grid gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3"
+              className="pane-reveal grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3"
             >
               {items.map((item) => {
                 const copied = copiedId === item.id;
                 return (
                   <article
                     key={item.id}
-                    className="studio-card flex flex-col justify-between rounded-[20px] p-5"
+                    className="studio-card flex min-w-0 flex-col justify-between overflow-hidden rounded-[20px] p-4 sm:p-5"
                   >
-                    <div>
+                    <div className="min-w-0">
                       {/* Top Row: Real Circular/Squircle Official Logo + Title + Meta */}
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--line)] ${
                             item.fullBleed
@@ -355,7 +355,7 @@ export function StudioPlaza() {
                             }
                           />
                         </span>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <h3 className="truncate text-[14px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
                             {item.title}
                           </h3>
