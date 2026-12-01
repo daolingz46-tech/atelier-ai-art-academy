@@ -158,7 +158,7 @@ export function HeroManifesto() {
               })}
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-secondary)]">
               <span>
                 实测耗时：
                 <strong className="ml-0.5 font-semibold text-[var(--text-primary)]">

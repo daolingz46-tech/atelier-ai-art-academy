@@ -117,13 +117,13 @@ export function CosmosStudioHero() {
   }, [query]);
 
   return (
-    <section className="relative -mt-16 grid min-h-[100svh] max-h-[1100px] w-full place-items-center overflow-hidden px-4 sm:px-6">
+    <section className="relative -mt-16 grid min-h-[100svh] max-h-[1100px] w-full place-items-center overflow-hidden px-4 pb-24 pt-20 sm:px-6 sm:pb-16 sm:pt-6">
       {/* === 1. True CSS 3D Z-Axis Depth Stage (SpaceDesign Perspective Tunnel) === */}
       <div
         aria-hidden="true"
         className="space-cosmos-stage pointer-events-none absolute inset-0 select-none"
       >
-        {SPACE_FLY_TILES.map((tile) => {
+        {SPACE_FLY_TILES.map((tile, idx) => {
           const rad = (tile.angle * Math.PI) / 180;
           const cos = Math.cos(rad);
           const sin = Math.sin(rad);
@@ -157,7 +157,9 @@ export function CosmosStudioHero() {
                   "--peak": tile.peak,
                 } as React.CSSProperties
               }
-              className={`space-fly-tile absolute left-1/2 top-1/2 flex items-center justify-center rounded-[20px] shadow-[0_18px_40px_-14px_rgba(24,24,24,0.16)] dark:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.65)] ${
+              className={`space-fly-tile absolute left-1/2 top-1/2 items-center justify-center rounded-[20px] shadow-[0_18px_40px_-14px_rgba(24,24,24,0.16)] dark:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.65)] ${
+                idx >= 12 ? "hidden sm:flex" : "flex"
+              } ${
                 tile.fullBleed
                   ? "overflow-hidden ring-1 ring-black/[0.06] dark:ring-white/15"
                   : "border border-black/[0.07] bg-white p-4 dark:border-white/15 dark:bg-[#f8f9fb]"
@@ -180,25 +182,19 @@ export function CosmosStudioHero() {
         })}
       </div>
 
-      {/* === 2. Dual-Layer Atmospheric Fog Veil (Matches SpaceDesign .hero-veil) === */}
+      {/* === 2. Dual-Layer Atmospheric Fog Veil (Responsive Mobile + Desktop) === */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10"
-        style={{
-          backgroundImage: `
-            radial-gradient(ellipse 35% 36% at 50% 50%, var(--bg-base) 52%, color-mix(in srgb, var(--bg-base) 82%, transparent) 76%, transparent 100%),
-            linear-gradient(180deg, color-mix(in srgb, var(--bg-base) 82%, transparent) 0%, transparent 12%, transparent 86%, var(--bg-base) 100%)
-          `,
-        }}
+        className="space-hero-veil pointer-events-none absolute inset-0 z-10"
       />
 
       {/* === 3. Architectural Centerpiece (Clean, Massive, Zero AI Gradient Clutter) === */}
-      <div className="relative z-20 mx-auto flex w-full max-w-2xl flex-col items-center pt-6 text-center">
+      <div className="relative z-20 mx-auto flex w-full max-w-2xl flex-col items-center text-center sm:pt-6">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: APPLE_EASE }}
-          className="text-balance text-[clamp(44px,7.2vw,88px)] font-bold leading-[1.03] tracking-[-0.045em] text-[var(--text-primary)]"
+          className="text-balance text-[clamp(38px,10.5vw,88px)] font-bold leading-[1.06] tracking-[-0.045em] text-[var(--text-primary)] sm:leading-[1.03]"
         >
           你的 AI 设计
           <br />
@@ -209,7 +205,7 @@ export function CosmosStudioHero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.08, ease: APPLE_EASE }}
-          className="mt-5 max-w-[460px] text-balance text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-base"
+          className="mt-4 max-w-[330px] text-balance text-sm leading-[1.65] text-[var(--text-secondary)] sm:mt-5 sm:max-w-[460px] sm:text-base"
         >
           合规免费的设计软件、AI 创作引擎与实测工作流，收在一处，把 3 天作业压缩到 3 小时。
         </motion.p>
@@ -219,7 +215,7 @@ export function CosmosStudioHero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.14, ease: APPLE_EASE }}
-          className="relative mt-7 w-full max-w-[440px]"
+          className="relative mt-6 w-full max-w-[440px] sm:mt-7"
         >
           <div
             className={`flex h-11 items-center gap-2.5 rounded-full border bg-[var(--surface)] px-4 transition-all duration-200 ${
@@ -237,7 +233,7 @@ export function CosmosStudioHero() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={SEARCH_PLACEHOLDERS[placeholderIndex]}
               aria-label="搜索免费设计软件或 AI 实战教程"
-              className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+              className="w-full bg-transparent text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-sm"
             />
             {query && (
               <button

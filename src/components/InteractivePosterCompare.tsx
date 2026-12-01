@@ -62,7 +62,7 @@ export function InteractivePosterCompare() {
       className="relative h-64 w-full cursor-ew-resize overflow-hidden rounded-[24px] border border-white/40 select-none touch-none dark:border-white/15 sm:h-72"
     >
       {/* RIGHT LAYER (Base): Design × AI Editable Layered Poster */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0e172a] via-[#162749] to-[#1e1b3a] p-5 text-white sm:p-7">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0e172a] via-[#162749] to-[#1e1b3a] p-4 text-white sm:p-7">
         {/* Crisp Vector Grid Background */}
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -79,14 +79,14 @@ export function InteractivePosterCompare() {
 
         {/* Top Label */}
         <div className="relative flex items-center justify-end">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#64b5ff]/45 bg-[#0f1d38]/75 px-3 py-1 text-[11px] font-medium text-[#8cc8ff] backdrop-blur-md">
-            <Sparkles className="h-3 w-3" />
-            设计 × AI · 分层 PSD + 无损 SVG
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#64b5ff]/45 bg-[#0f1d38]/75 px-2.5 py-1 text-[10px] font-medium text-[#8cc8ff] backdrop-blur-md sm:px-3 sm:text-[11px]">
+            <Sparkles className="h-3 w-3 shrink-0" />
+            设计 × AI · 分层 PSD
           </span>
         </div>
 
         {/* Simulated Editable Typography Bounding Box */}
-        <div className="relative mt-5 max-w-[260px] rounded-xl border border-dashed border-[#64b5ff]/85 bg-[#0d1933]/55 p-3.5 backdrop-blur-md sm:ml-auto sm:mr-2">
+        <div className="relative ml-auto mt-4 max-w-[185px] rounded-xl border border-dashed border-[#64b5ff]/85 bg-[#0d1933]/65 p-3 backdrop-blur-md sm:mr-2 sm:mt-5 sm:max-w-[260px] sm:p-3.5">
           {/* Corner vector handles */}
           <span className="absolute -left-1 -top-1 h-2 w-2 rounded-[2px] bg-[#64b5ff]" />
           <span className="absolute -right-1 -top-1 h-2 w-2 rounded-[2px] bg-[#64b5ff]" />
@@ -94,19 +94,19 @@ export function InteractivePosterCompare() {
           <span className="absolute -bottom-1 -right-1 h-2 w-2 rounded-[2px] bg-[#64b5ff]" />
 
           <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#8cc8ff]">
-            <Type className="h-3 w-3" /> TEXT_LAYER · 可直接改字
+            <Type className="h-3 w-3 shrink-0" /> 可直接改字
           </div>
-          <p className="mt-1.5 text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
+          <p className="mt-1 text-base font-bold leading-tight tracking-tight text-white sm:mt-1.5 sm:text-xl">
             2026 美院毕业展
           </p>
-          <p className="mt-1 text-[11px] text-white/75">
-            Photopea 分层排版 · Inkscape 矢量图形
+          <p className="mt-1 text-[10px] text-white/75 sm:text-[11px]">
+            Photopea 分层 · Inkscape 矢量
           </p>
         </div>
 
         {/* Bottom Spec Pills */}
-        <div className="absolute bottom-4 right-5 flex items-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2.5 py-1 text-white/90 backdrop-blur-md">
+        <div className="absolute bottom-3.5 right-4 flex items-center gap-1.5 text-[10px] sm:bottom-4 sm:right-5 sm:gap-2 sm:text-[11px]">
+          <span className="hidden items-center gap-1 rounded-full bg-white/12 px-2.5 py-1 text-white/90 backdrop-blur-md sm:inline-flex">
             <Layers className="h-3 w-3 text-[#64b5ff]" /> 3 层独立可改
           </span>
           <span className="rounded-full bg-[#0071e3] px-2.5 py-1 font-medium text-white">
@@ -117,29 +117,29 @@ export function InteractivePosterCompare() {
 
       {/* LEFT LAYER (Clipped by slider %): Legacy Uneditable Flat Image */}
       <div
-        className="absolute inset-0 bg-gradient-to-br from-[#2a292d] via-[#1f1e22] to-[#161519] p-5 text-white/80 sm:p-7"
+        className="absolute inset-0 bg-gradient-to-br from-[#2a292d] via-[#1f1e22] to-[#161519] p-4 text-white/80 sm:p-7"
         style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
       >
         <div className="relative flex items-center justify-start">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[11px] font-medium text-white/75 backdrop-blur-md">
-            <Lock className="h-3 w-3 text-[#ff694f]" />
-            旧方法 · 单层 JPG 死图
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-[10px] font-medium text-white/75 backdrop-blur-md sm:px-3 sm:text-[11px]">
+            <Lock className="h-3 w-3 shrink-0 text-[#ff694f]" />
+            旧方法 · 死图
           </span>
         </div>
 
-        <div className="relative mt-5 max-w-[250px] rounded-xl border border-white/15 bg-white/[0.04] p-3.5">
+        <div className="relative mt-4 max-w-[180px] rounded-xl border border-white/15 bg-white/[0.04] p-3 sm:mt-5 sm:max-w-[250px] sm:p-3.5">
           <p className="text-[10px] text-[#ff7a61]">
-            [!] 文字乱码不可编辑 · 放大边缘糊
+            [!] 文字乱码不可改
           </p>
-          <p className="mt-1.5 text-lg font-bold leading-tight tracking-tight text-white/45 blur-[1.2px] sm:text-xl">
+          <p className="mt-1 text-base font-bold leading-tight tracking-tight text-white/45 blur-[1.2px] sm:mt-1.5 sm:text-xl">
             2026 羙肙倳业屄
           </p>
-          <p className="mt-1 text-[11px] text-white/45">
-            改一行标题就要整张重画，熬夜到凌晨 3 点
+          <p className="mt-1 text-[10px] text-white/45 sm:text-[11px]">
+            改一行标题就要整张重画
           </p>
         </div>
 
-        <div className="absolute bottom-4 left-5 flex items-center gap-2 text-[11px]">
+        <div className="absolute bottom-3.5 left-4 flex items-center gap-2 text-[10px] sm:bottom-4 sm:left-5 sm:text-[11px]">
           <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/65">
             耗时 6–10 小时
           </span>

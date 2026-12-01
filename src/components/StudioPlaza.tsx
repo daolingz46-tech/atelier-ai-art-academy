@@ -201,7 +201,7 @@ const SOFTWARE_CARDS: PlazaCardItem[] = SOFTWARE_LIST.filter((s) => s.featured).
       tag: sw.category,
       logo: logoCfg.file,
       fullBleed: logoCfg.fullBleed,
-      copyLabel: "复制 AI 玩法",
+      copyLabel: "复制玩法",
       copyContent: `${sw.name} × AI 玩法：${sw.aiCombo}`,
       actionLabel: "官网",
       actionHref: sw.officialUrl,
@@ -290,10 +290,10 @@ export function StudioPlaza() {
         </div>
 
         {/* SpaceDesign-style Sticky Left Rail + 3-Column Architectural Card Wall */}
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Sticky Category Rail */}
-          <aside className="lg:col-span-3">
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:sticky lg:top-24 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left Sticky Category Rail (Clean 2x2 grid on mobile, sticky rail on desktop) */}
+          <aside className="min-w-0 lg:col-span-3">
+            <div className="grid grid-cols-2 gap-2 lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-1">
               {tabs.map((tab) => {
                 const active = activeTab === tab.key;
                 return (
@@ -301,15 +301,15 @@ export function StudioPlaza() {
                     key={tab.key}
                     type="button"
                     onClick={() => setActiveTab(tab.key)}
-                    className={`flex shrink-0 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-all ${
+                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] transition-all sm:px-3.5 sm:text-sm ${
                       active
-                        ? "bg-[var(--text-primary)] font-medium text-[var(--bg-base)] shadow-sm"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--text-primary)]"
+                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] font-medium text-[var(--bg-base)] shadow-sm"
+                        : "border-[var(--line)] bg-[var(--surface)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--text-primary)] lg:border-transparent lg:bg-transparent"
                     }`}
                   >
-                    <span>{tab.label}</span>
+                    <span className="truncate">{tab.label}</span>
                     <span
-                      className={`font-mono text-xs tabular-nums ${
+                      className={`shrink-0 font-mono text-xs tabular-nums ${
                         active ? "opacity-75" : "text-[var(--text-tertiary)]"
                       }`}
                     >
@@ -322,10 +322,10 @@ export function StudioPlaza() {
           </aside>
 
           {/* Right 3-Column Card Grid (Matches Uploaded Skills Screenshot Aesthetic) */}
-          <div className="lg:col-span-9">
+          <div className="min-w-0 lg:col-span-9">
             <div
               key={activeTab}
-              className="pane-reveal grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+              className="pane-reveal grid gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3"
             >
               {items.map((item) => {
                 const copied = copiedId === item.id;
@@ -372,7 +372,7 @@ export function StudioPlaza() {
                     </div>
 
                     {/* Bottom Row: Soft Gray Category Pill Left + Two Hairline Pill Actions Right */}
-                    <div className="mt-5 flex items-center justify-between gap-2 pt-1">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 pt-1">
                       <span className="truncate rounded-full bg-[var(--surface-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
                         {item.tag}
                       </span>

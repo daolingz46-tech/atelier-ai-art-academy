@@ -274,6 +274,67 @@
   backface-visibility: hidden;
 }
 
+.space-hero-veil {
+  background-image:
+    radial-gradient(
+      ellipse 35% 36% at 50% 50%,
+      var(--bg-base) 52%,
+      color-mix(in srgb, var(--bg-base) 82%, transparent) 76%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-base) 82%, transparent) 0%,
+      transparent 12%,
+      transparent 86%,
+      var(--bg-base) 100%
+    );
+}
+
+@keyframes space-fly-mobile {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--x0, 0px), var(--y0, 0px), -920px)
+      rotate(var(--rot, 0deg)) scale(0.68);
+  }
+  20% {
+    opacity: calc(var(--peak, 0.9) * 0.35);
+  }
+  50% {
+    opacity: calc(var(--peak, 0.9) * 0.78);
+  }
+  82% {
+    opacity: calc(var(--peak, 0.9) * 0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--x1, 0px), var(--y1, 0px), 100px)
+      rotate(var(--rot, 0deg)) scale(0.76);
+  }
+}
+
+@media (max-width: 639px) {
+  .space-fly-tile {
+    animation-name: space-fly-mobile;
+  }
+  .space-hero-veil {
+    background-image:
+      radial-gradient(
+        ellipse 72% 40% at 50% 48%,
+        var(--bg-base) 58%,
+        color-mix(in srgb, var(--bg-base) 86%, transparent) 80%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--bg-base) 88%, transparent) 0%,
+        transparent 14%,
+        transparent 84%,
+        var(--bg-base) 100%
+      );
+  }
+}
+
 @keyframes space-bob {
   0%,
   100% {
