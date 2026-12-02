@@ -99,7 +99,7 @@ export function CosmosStudioHero() {
       badge: s.license,
       title: s.name,
       subtitle: `${s.replaces} · ${s.subtitle}`,
-      href: "/software",
+      href: `/software?focus=${encodeURIComponent(s.id)}`,
     }));
 
     const matchedTutorials = TUTORIAL_LIST.filter(
