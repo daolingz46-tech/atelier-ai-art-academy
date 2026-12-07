@@ -17,7 +17,7 @@ import {
 import { useApp } from "@/components/Providers";
 import { logoUrl } from "@/components/CosmosStudioHero";
 import { useLiquidSheen } from "@/components/useLiquidSheen";
-import { APPLE_EASE, TAP_FEEDBACK_PILL } from "@/lib/motion";
+import { APPLE_EASE, APPLE_SPRING, TAP_FEEDBACK_PILL } from "@/lib/motion";
 
 const POSTER_PRESETS = [
   "2026 美院毕业展",
@@ -175,29 +175,43 @@ export default function ToolsLabPage() {
                   </span>
                 </div>
 
-                {/* Toggle 2D Flat vs 3D Exploded Layers */}
-                <div className="inline-flex rounded-full border border-[var(--line)] bg-[var(--surface-soft)] p-0.5 text-[11px]">
+                {/* Apple Liquid Glass Toggle: 2D Flat vs 3D Exploded Layers */}
+                <div className="apple-liquid-track inline-flex rounded-full p-1 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setExploded(false)}
-                    className={`rounded-full px-3 py-1 font-medium transition-colors ${
+                    className={`relative rounded-full px-3 py-1 transition-colors active:scale-[0.96] ${
                       !exploded
-                        ? "bg-[var(--surface)] text-[var(--text-primary)] shadow-xs"
-                        : "text-[var(--text-secondary)]"
+                        ? "font-semibold text-[var(--text-primary)]"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
-                    合层成稿
+                    {!exploded && (
+                      <motion.span
+                        layoutId="lab01-view-pill"
+                        transition={APPLE_SPRING}
+                        className="apple-liquid-active-pill absolute inset-0 rounded-full"
+                      />
+                    )}
+                    <span className="relative z-10">合层成稿</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setExploded(true)}
-                    className={`rounded-full px-3 py-1 font-medium transition-colors ${
+                    className={`relative rounded-full px-3 py-1 transition-colors active:scale-[0.96] ${
                       exploded
-                        ? "bg-[var(--text-primary)] text-[var(--bg-base)] shadow-xs"
-                        : "text-[var(--text-secondary)]"
+                        ? "font-semibold text-[var(--text-primary)]"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
-                    3D 拆层视角
+                    {exploded && (
+                      <motion.span
+                        layoutId="lab01-view-pill"
+                        transition={APPLE_SPRING}
+                        className="apple-liquid-active-pill absolute inset-0 rounded-full"
+                      />
+                    )}
+                    <span className="relative z-10">3D 拆层视角</span>
                   </button>
                 </div>
               </div>

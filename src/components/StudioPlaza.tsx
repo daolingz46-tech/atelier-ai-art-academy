@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SOFTWARE_LIST } from "@/data/software";
 import { TUTORIAL_LIST } from "@/data/tutorials";
 import { useApp } from "@/components/Providers";
 import { logoUrl } from "@/components/CosmosStudioHero";
 import { useLiquidSheen } from "@/components/useLiquidSheen";
+import { APPLE_SPRING } from "@/lib/motion";
 
 type PlazaTab = "all" | "ai" | "software" | "tutorials";
 
@@ -240,6 +242,7 @@ export function StudioPlaza() {
   const { showToast } = useApp();
   const { onPointerMove } = useLiquidSheen();
   const [activeTab, setActiveTab] = useState<PlazaTab>("all");
+  const [hoveredTab, setHoveredTab] = useState<PlazaTab | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const tabs: { key: PlazaTab; label: string; count: string }[] = [
@@ -293,26 +296,54 @@ export function StudioPlaza() {
 
         {/* SpaceDesign-style Sticky Left Rail + 3-Column Architectural Card Wall */}
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left Sticky Category Rail (Clean 2x2 grid on mobile, sticky rail on desktop) */}
+          {/* Left Sticky Apple Liquid Glass Category Rail */}
           <aside className="min-w-0 lg:col-span-3">
-            <div className="grid grid-cols-2 gap-2 lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-1">
+            <nav
+              aria-label="精选广场分类导航"
+              onPointerMove={onPointerMove}
+              onMouseLeave={() => setHoveredTab(null)}
+              className="apple-liquid-panel grid grid-cols-2 gap-1 rounded-[22px] p-1.5 lg:sticky lg:top-24 lg:flex lg:flex-col"
+            >
               {tabs.map((tab) => {
                 const active = activeTab === tab.key;
+                const hovered = hoveredTab === tab.key;
                 return (
                   <button
                     key={tab.key}
                     type="button"
+                    onMouseEnter={() => setHoveredTab(tab.key)}
                     onClick={() => setActiveTab(tab.key)}
-                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] transition-all sm:px-3.5 sm:text-sm ${
+                    className={`relative flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-left text-[13px] transition-colors active:scale-[0.98] sm:px-3.5 sm:text-sm ${
                       active
-                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] font-medium text-[var(--bg-base)] shadow-sm"
-                        : "border-[var(--line)] bg-[var(--surface)] text-[var(--text-secondary)] hover:bg-[var(--surface-soft)] hover:text-[var(--text-primary)] lg:border-transparent lg:bg-transparent"
+                        ? "font-semibold text-[var(--text-primary)]"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
-                    <span className="truncate">{tab.label}</span>
+                    {hovered && !active && (
+                      <motion.span
+                        layoutId="plaza-rail-hover"
+                        transition={APPLE_SPRING}
+                        className="apple-liquid-hover-pill absolute inset-0 rounded-2xl"
+                      />
+                    )}
+                    {active && (
+                      <motion.span
+                        layoutId="plaza-rail-active"
+                        transition={APPLE_SPRING}
+                        className="apple-liquid-active-pill absolute inset-0 rounded-2xl"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex min-w-0 items-center gap-2 truncate">
+                      {active && (
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071e3] dark:bg-[#60a5fa]" />
+                      )}
+                      <span className="truncate">{tab.label}</span>
+                    </span>
                     <span
-                      className={`shrink-0 font-mono text-xs tabular-nums ${
-                        active ? "opacity-75" : "text-[var(--text-tertiary)]"
+                      className={`relative z-10 shrink-0 font-mono text-xs tabular-nums ${
+                        active
+                          ? "font-semibold text-[#0071e3] dark:text-[#60a5fa]"
+                          : "text-[var(--text-tertiary)]"
                       }`}
                     >
                       {tab.count}
@@ -320,7 +351,7 @@ export function StudioPlaza() {
                   </button>
                 );
               })}
-            </div>
+            </nav>
           </aside>
 
           {/* Right 3-Column Card Grid (Matches Uploaded Skills Screenshot Aesthetic) */}

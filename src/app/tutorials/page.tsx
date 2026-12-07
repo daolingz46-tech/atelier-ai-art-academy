@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Clock, Coins, Layers, Film, Box, Palette } from "lucide-react";
 import { TUTORIAL_LIST } from "@/data/tutorials";
 import { logoUrl } from "@/components/CosmosStudioHero";
+import { useLiquidSheen } from "@/components/useLiquidSheen";
 import { APPLE_SPRING, APPLE_EASE } from "@/lib/motion";
 
 const CATEGORIES = ["全部", "平面与展板", "数媒与视频", "产品与3D", "服装与插画"];
@@ -171,7 +172,9 @@ function TutorialVisualCover({
 }
 
 export default function TutorialsPage() {
+  const { onPointerMove } = useLiquidSheen();
   const [activeCat, setActiveCat] = useState("全部");
+  const [hoveredCat, setHoveredCat] = useState<string | null>(null);
 
   const filtered =
     activeCat === "全部"
@@ -202,37 +205,52 @@ export default function TutorialsPage() {
           </p>
         </motion.section>
 
-        {/* Category Filter */}
-        <div className="glass-surface mt-8 inline-flex flex-wrap items-center gap-1 rounded-full p-1.5">
+        {/* Apple Liquid Glass Sculpted Category Filter Bar */}
+        <nav
+          aria-label="按专业筛选教程"
+          onPointerMove={onPointerMove}
+          onMouseLeave={() => setHoveredCat(null)}
+          className="apple-liquid-dock mt-8 inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-[24px] p-1.5 sm:rounded-full"
+        >
           {CATEGORIES.map((cat) => {
             const selected = activeCat === cat;
+            const hovered = hoveredCat === cat;
             return (
               <button
                 key={cat}
                 type="button"
+                onMouseEnter={() => setHoveredCat(cat)}
                 onClick={() => setActiveCat(cat)}
-                className="relative min-h-[36px] rounded-full px-4 text-xs font-medium transition-colors"
+                className={`relative min-h-[36px] rounded-full px-4 text-xs transition-colors duration-200 active:scale-[0.96] ${
+                  selected
+                    ? "font-semibold text-[var(--text-primary)]"
+                    : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
               >
+                {hovered && !selected && (
+                  <motion.span
+                    layoutId="tutorial-filter-hover"
+                    transition={APPLE_SPRING}
+                    className="apple-liquid-hover-pill absolute inset-0 rounded-full"
+                  />
+                )}
                 {selected && (
                   <motion.span
                     layoutId="tutorial-filter-pill"
                     transition={APPLE_SPRING}
-                    className="absolute inset-0 rounded-full bg-[var(--text-primary)]"
+                    className="apple-liquid-active-pill absolute inset-0 rounded-full"
                   />
                 )}
-                <span
-                  className={`relative z-10 ${
-                    selected
-                      ? "font-semibold text-[var(--bg-base)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  {selected && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0071e3] dark:bg-[#60a5fa]" />
+                  )}
                   {cat}
                 </span>
               </button>
             );
           })}
-        </div>
+        </nav>
 
         {/* === Asymmetric Bento Visual Cover Gallery === */}
         <div className="mt-7 space-y-5">

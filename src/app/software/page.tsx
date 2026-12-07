@@ -101,6 +101,7 @@ function SoftwareCatalog() {
   const [bundleCopied, setBundleCopied] = useState(false);
 
   const [category, setCategory] = useState<SoftwareCategory>("全部");
+  const [hoveredCat, setHoveredCat] = useState<SoftwareCategory | null>(null);
   const [query, setQuery] = useState("");
   const [onlyMyDevice, setOnlyMyDevice] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -241,7 +242,7 @@ function SoftwareCatalog() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="apple-liquid-track inline-flex flex-wrap items-center gap-0.5 rounded-[20px] p-1 sm:rounded-full">
               {(Object.keys(MAJOR_BUNDLES) as MajorKey[]).map((m) => {
                 const active = selectedMajor === m;
                 return (
@@ -252,13 +253,20 @@ function SoftwareCatalog() {
                       setSelectedMajor(m);
                       setBundleCopied(false);
                     }}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
+                    className={`relative rounded-full px-3.5 py-1.5 text-xs transition-colors active:scale-[0.96] ${
                       active
-                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)] shadow-xs"
-                        : "border-[var(--line)] bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)]"
+                        ? "font-semibold text-[var(--text-primary)]"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
-                    {m}
+                    {active && (
+                      <motion.span
+                        layoutId="software-major-pill"
+                        transition={APPLE_SPRING}
+                        className="apple-liquid-active-pill absolute inset-0 rounded-full"
+                      />
+                    )}
+                    <span className="relative z-10">{m}</span>
                   </button>
                 );
               })}
@@ -367,38 +375,52 @@ function SoftwareCatalog() {
           </div>
         </section>
 
-        {/* Filter & Search Bar */}
-        <section className="glass-surface mt-8 flex flex-col gap-3 rounded-[24px] p-2.5 md:flex-row md:items-center md:justify-between md:p-3">
+        {/* Apple Liquid Glass Filter & Search Bar */}
+        <section
+          onPointerMove={onPointerMove}
+          className="apple-liquid-panel mt-8 flex flex-col gap-3 rounded-[26px] p-2 md:flex-row md:items-center md:justify-between md:rounded-full md:p-2"
+        >
           <div
             role="tablist"
             aria-label="按专业筛选软件"
-            className="flex flex-wrap items-center gap-1"
+            onMouseLeave={() => setHoveredCat(null)}
+            className="apple-liquid-track relative z-10 flex flex-wrap items-center gap-0.5 rounded-[20px] p-1 md:rounded-full"
           >
             {CATEGORIES.map((cat) => {
               const selected = category === cat;
+              const hovered = hoveredCat === cat;
               return (
                 <button
                   key={cat}
                   role="tab"
                   type="button"
                   aria-selected={selected}
+                  onMouseEnter={() => setHoveredCat(cat)}
                   onClick={() => setCategory(cat)}
-                  className="relative min-h-[38px] rounded-full px-4 text-xs font-medium transition-colors"
+                  className={`relative min-h-[36px] rounded-full px-3.5 text-xs transition-colors active:scale-[0.96] ${
+                    selected
+                      ? "font-semibold text-[var(--text-primary)]"
+                      : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
                 >
+                  {hovered && !selected && (
+                    <motion.span
+                      layoutId="software-filter-hover"
+                      transition={APPLE_SPRING}
+                      className="apple-liquid-hover-pill absolute inset-0 rounded-full"
+                    />
+                  )}
                   {selected && (
                     <motion.span
                       layoutId="software-filter-pill"
                       transition={APPLE_SPRING}
-                      className="absolute inset-0 rounded-full bg-[var(--text-primary)]"
+                      className="apple-liquid-active-pill absolute inset-0 rounded-full"
                     />
                   )}
-                  <span
-                    className={`relative z-10 ${
-                      selected
-                        ? "font-semibold text-[var(--bg-base)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {selected && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0071e3] dark:bg-[#60a5fa]" />
+                    )}
                     {cat}
                   </span>
                 </button>

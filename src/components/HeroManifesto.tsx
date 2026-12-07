@@ -123,7 +123,7 @@ export function HeroManifesto() {
             <div
               role="tablist"
               aria-label="工作流模式对比"
-              className="glass-pill relative inline-flex rounded-full p-1"
+              className="apple-liquid-track relative inline-flex rounded-full p-1"
             >
               {(
                 [
@@ -139,13 +139,13 @@ export function HeroManifesto() {
                     type="button"
                     aria-selected={selected}
                     onClick={() => handleModeChange(tab.key)}
-                    className="relative rounded-full px-4 py-2 text-xs font-medium transition-colors"
+                    className="relative rounded-full px-4 py-2 text-xs font-medium transition-colors active:scale-[0.96]"
                   >
                     {selected && (
                       <motion.span
                         layoutId="hero-mode-bubble"
                         transition={APPLE_SPRING}
-                        className="glass-active absolute inset-0 rounded-full"
+                        className="apple-liquid-active-pill absolute inset-0 rounded-full"
                       />
                     )}
                     <span
