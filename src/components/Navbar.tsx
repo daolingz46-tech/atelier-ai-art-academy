@@ -9,10 +9,10 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 import { useApp } from "@/components/Providers";
 import { StudioBrandLogo } from "@/components/StudioBrandLogo";
-import { APPLE_SPRING, APPLE_SPRING_SNAPPY } from "@/lib/motion";
+import { APPLE_SPRING } from "@/lib/motion";
 
 const NAV_ITEMS = [
   { href: "/", label: "首页" },
@@ -24,10 +24,12 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const { theme, toggleTheme, openCommunitySheet } = useApp();
+  const { theme, toggleTheme, openCommunitySheet, openCommandPalette } =
+    useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
+  const isDark = theme === "dark";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const next = latest > 16;
@@ -60,11 +62,11 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Right Group: Minimal Links + Controls */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        {/* Right Group: Minimal Links + CmdK + Day/Night Morph Toggle + Community */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <nav
             aria-label="主导航"
-            className="mr-2 hidden items-center gap-1 md:flex"
+            className="mr-1 hidden items-center gap-0.5 md:flex"
           >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -84,35 +86,77 @@ export function Navbar() {
             })}
           </nav>
 
+          {/* SpaceDesign `comp-cmd-palette` Trigger */}
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="打开快捷搜索面板（Ctrl+K）"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--text-primary)]"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <kbd className="hidden font-mono text-[10px] text-[var(--text-tertiary)] sm:inline">
+              ⌘K
+            </kbd>
+          </button>
+
+          {/* SpaceDesign `motion-theme-toggle` Day/Night Morphing Pill */}
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === "dark" ? "切换到浅色模式" : "切换到深色模式"}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--text-primary)]"
+            aria-label={isDark ? "切换到浅色模式" : "切换到深色模式"}
+            aria-pressed={isDark}
+            className="relative flex h-8 w-14 items-center overflow-hidden rounded-full border border-black/10 p-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.18)] transition-colors duration-400 dark:border-white/15"
+            style={{
+              background: isDark
+                ? "linear-gradient(135deg, #0f172a, #1e293b)"
+                : "linear-gradient(135deg, #38bdf8, #60a5fa)",
+            }}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {theme === "dark" ? (
-                <motion.span
-                  key="sun"
-                  initial={{ opacity: 0, rotate: -35, scale: 0.8 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: 35, scale: 0.8 }}
-                  transition={APPLE_SPRING_SNAPPY}
-                >
-                  <Sun className="h-3.5 w-3.5" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="moon"
-                  initial={{ opacity: 0, rotate: 35, scale: 0.8 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: -35, scale: 0.8 }}
-                  transition={APPLE_SPRING_SNAPPY}
-                >
-                  <Moon className="h-3.5 w-3.5" />
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {/* Cloud (Light Mode) */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1.5 right-2 h-2 w-4 rounded-full bg-white/85 transition-all duration-400 ease-out"
+              style={{
+                transform: isDark ? "translateY(12px)" : "translateY(0px)",
+                opacity: isDark ? 0 : 1,
+              }}
+            />
+
+            {/* Stars (Dark Mode) */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-2 top-1.5 flex gap-1 transition-all duration-400 ease-out"
+              style={{
+                transform: isDark ? "translateY(0px)" : "translateY(-10px)",
+                opacity: isDark ? 1 : 0,
+              }}
+            >
+              <i className="block h-1 w-1 rounded-full bg-[#fef08a] shadow-[0_0_4px_#fef08a]" />
+              <i className="mt-1.5 block h-[3px] w-[3px] rounded-full bg-[#fef08a]" />
+            </span>
+
+            {/* Sun -> Crescent Moon Knob */}
+            <span
+              aria-hidden="true"
+              className="relative z-10 h-6 w-6 overflow-hidden rounded-full transition-all duration-400 ease-[cubic-bezier(0.34,1.35,0.64,1)]"
+              style={{
+                transform: isDark ? "translateX(22px)" : "translateX(0px)",
+                background: isDark ? "#e2e8f0" : "#fde047",
+                boxShadow: isDark
+                  ? "0 0 8px rgba(226,232,240,0.45)"
+                  : "0 0 10px rgba(253,224,71,0.8)",
+              }}
+            >
+              <span
+                className="absolute -right-1.5 -top-1 h-5 w-5 rounded-full bg-[#1e293b] transition-all duration-400 ease-out"
+                style={{
+                  transform: isDark
+                    ? "translate(0px, 0px)"
+                    : "translate(12px, -10px)",
+                  opacity: isDark ? 1 : 0,
+                }}
+              />
+            </span>
           </button>
 
           <button

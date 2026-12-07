@@ -381,9 +381,13 @@ export function StudioPlaza() {
                         <button
                           type="button"
                           onClick={() => handleCopy(item)}
-                          className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--surface-soft)]"
+                          className={`inline-flex h-7 min-w-[70px] items-center justify-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
+                            copied
+                              ? "border-[#16A34A] bg-[#16A34A]/10 text-[#16A34A]"
+                              : "border-[var(--line)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--line-strong)] hover:bg-[var(--surface-soft)]"
+                          }`}
                         >
-                          {copied && <Check className="h-3 w-3 text-[var(--accent)]" />}
+                          {copied && <Check className="h-3 w-3" />}
                           {copied ? "已复制" : item.copyLabel}
                         </button>
 

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ANNOUNCEMENTS, UPGRADE_QA } from "@/data/upgrade";
 import { useApp } from "@/components/Providers";
+import { CardFanShowcase } from "@/components/CardFanShowcase";
 import { APPLE_EASE, TAP_FEEDBACK } from "@/lib/motion";
 
 export default function UpgradePage() {
@@ -50,49 +51,56 @@ export default function UpgradePage() {
           </p>
         </motion.section>
 
-        {/* Announcements + Weekly Schedule */}
+        {/* Announcements (SpaceDesign `comp-changelog-card` Timeline) + Weekly Schedule */}
         <section className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
             <h2 className="text-xl font-bold text-[var(--text-primary)]">
               最新进展与公告
             </h2>
-            {ANNOUNCEMENTS.map((ann) => (
-              <div
-                key={ann.id}
-                className="glass-surface rounded-[24px] p-5"
-              >
-                <div className="flex items-center gap-2.5 text-xs">
-                  <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-medium text-[var(--accent)]">
-                    {ann.tag}
-                  </span>
-                  <span className="text-[var(--text-tertiary)]">
+            <div className="studio-card divide-y divide-[var(--line)] overflow-hidden rounded-[24px]">
+              {ANNOUNCEMENTS.map((ann) => (
+                <div
+                  key={ann.id}
+                  className="grid gap-2 p-5 sm:grid-cols-[104px_1fr] sm:gap-5"
+                >
+                  <div className="pt-0.5 font-mono text-xs tabular-nums text-[var(--text-tertiary)]">
                     {ann.date}
-                  </span>
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                        {ann.tag}
+                      </span>
+                      <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
+                        {ann.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {ann.detail}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="mt-2.5 text-base font-bold text-[var(--text-primary)]">
-                  {ann.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {ann.detail}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="glass-active rounded-[28px] p-6 sm:p-7">
+          <div className="space-y-4 lg:col-span-5">
+            {/* SpaceDesign `motion-card-split` 3-Card Fan Deck */}
+            <CardFanShowcase />
+
+            <div className="studio-card rounded-[24px] p-6">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
                 <Calendar className="h-3.5 w-3.5" />
                 每周固定答疑安排
               </div>
-              <h2 className="mt-4 text-xl font-bold text-[var(--text-primary)]">
+              <h2 className="mt-3.5 text-lg font-bold text-[var(--text-primary)]">
                 老师集中答疑时间表
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                 纠结要不要专升本、目标院校怎么挑、专业课与英语如何分配？先把问题发到升本群，老师每周集中答复并更新到本站。
               </p>
 
-              <div className="mt-6 space-y-3 border-t border-black/10 pt-5 text-sm dark:border-white/10">
+              <div className="mt-5 space-y-2.5 border-t border-[var(--line)] pt-4 text-xs">
                 <div className="flex justify-between gap-2">
                   <span className="text-[var(--text-secondary)]">问题收集</span>
                   <span className="font-medium text-[var(--text-primary)]">
@@ -207,7 +215,11 @@ export default function UpgradePage() {
                     <button
                       type="button"
                       onClick={() => handleCopy(g.key, g.keyword)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 text-xs font-medium text-[var(--bg-base)] transition-opacity hover:opacity-90"
+                      className={`inline-flex min-h-[40px] min-w-[126px] items-center justify-center gap-1.5 rounded-full border px-4 text-xs font-medium transition-all ${
+                        copied
+                          ? "border-[#16A34A] bg-[#16A34A]/10 text-[#16A34A]"
+                          : "border-transparent bg-[var(--text-primary)] text-[var(--bg-base)] hover:opacity-90"
+                      }`}
                     >
                       {copied ? (
                         <Check className="h-3.5 w-3.5" />

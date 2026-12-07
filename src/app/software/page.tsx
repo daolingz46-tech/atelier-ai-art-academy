@@ -20,6 +20,7 @@ import { SOFTWARE_LIST, type SoftwareCategory } from "@/data/software";
 import { useApp } from "@/components/Providers";
 import { useLiquidSheen } from "@/components/useLiquidSheen";
 import { SoftwareBadgeIcon } from "@/components/SoftwareBadgeIcon";
+import { RollingSavings } from "@/components/RollingSavings";
 import {
   APPLE_SPRING,
   APPLE_EASE,
@@ -42,6 +43,7 @@ const MAJOR_BUNDLES: Record<
     replacesPaid: string;
     savedPerYear: string;
     saved4Years: string;
+    savedAmount: number;
     tagline: string;
     softwareIds: string[];
     tutorialSlug: string;
@@ -52,6 +54,7 @@ const MAJOR_BUNDLES: Record<
     replacesPaid: "Adobe PS + AI + XD",
     savedPerYear: "¥3,488 / 年",
     saved4Years: "¥13,952",
+    savedAmount: 13952,
     tagline: "网页开箱改 PSD、开源矢量不发虚、教育版无限画布排展板。",
     softwareIds: ["photopea", "inkscape", "figma-edu"],
     tutorialSlug: "poster-to-editable-psd-svg",
@@ -61,6 +64,7 @@ const MAJOR_BUNDLES: Record<
     replacesPaid: "Premiere Pro + After Effects",
     savedPerYear: "¥3,488 / 年",
     saved4Years: "¥13,952",
+    savedAmount: 13952,
     tagline: "达芬奇电影级免费调色剪辑 + Krita 逐帧动画 + AI 视频生成空镜。",
     softwareIds: ["davinci-resolve", "capcut-jianying", "blender"],
     tutorialSlug: "muse-ai-video-davinci-workflow",
@@ -70,6 +74,7 @@ const MAJOR_BUNDLES: Record<
     replacesPaid: "Cinema 4D + KeyShot + PS",
     savedPerYear: "¥6,800 / 年",
     saved4Years: "¥27,200",
+    savedAmount: 27200,
     tagline: "开源工业级 Blender 搭结构白模 + Photopea 排 CMF 展板，零盗版崩溃。",
     softwareIds: ["blender", "photopea", "figma-edu"],
     tutorialSlug: "blender-ai-product-render",
@@ -79,6 +84,7 @@ const MAJOR_BUNDLES: Record<
     replacesPaid: "Photoshop + Painter + AI",
     savedPerYear: "¥3,800 / 年",
     saved4Years: "¥15,200",
+    savedAmount: 15200,
     tagline: "Krita 保留原创手绘笔触 + Inkscape 精准服装款式线稿 + AI 面料细化。",
     softwareIds: ["krita", "inkscape", "photopea"],
     tutorialSlug: "krita-ai-fashion-illustration",
@@ -259,36 +265,46 @@ function SoftwareCatalog() {
             </div>
           </div>
 
-          <div
-            key={selectedMajor}
-            className="pane-reveal mt-5 grid items-center gap-6 lg:grid-cols-12"
-          >
-            {/* Left: Savings Callout */}
+          <div className="mt-5 grid items-center gap-6 lg:grid-cols-12">
+            {/* Left: Savings Callout with SpaceDesign `motion-number-roll` */}
             <div className="rounded-2xl bg-[var(--surface-soft)] p-5 lg:col-span-4">
               <p className="text-xs text-[var(--text-secondary)]">
-                平替正版 <span className="font-medium text-[var(--text-primary)]">{currentBundle.replacesPaid}</span>
-              </p>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-mono text-3xl font-bold tracking-tight text-[var(--accent)] tabular-nums">
-                  立省 {currentBundle.saved4Years}
+                平替正版{" "}
+                <span className="font-medium text-[var(--text-primary)]">
+                  {currentBundle.replacesPaid}
                 </span>
-                <span className="text-xs text-[var(--text-tertiary)]">/ 大学四年</span>
+              </p>
+              <div className="mt-2.5 flex items-baseline gap-2">
+                <span className="text-sm font-semibold text-[var(--accent)]">
+                  立省
+                </span>
+                <RollingSavings
+                  value={currentBundle.savedAmount}
+                  className="text-3xl font-bold tracking-tight text-[var(--accent)]"
+                />
+                <span className="text-xs text-[var(--text-tertiary)]">
+                  / 大学四年
+                </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {currentBundle.tagline}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={copyMajorBundle}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 text-xs font-medium text-[var(--bg-base)] transition-opacity hover:opacity-90"
+                  className={`inline-flex h-9 min-w-[138px] items-center justify-center gap-1.5 rounded-full border px-4 text-xs font-medium transition-all ${
+                    bundleCopied
+                      ? "border-[#16A34A] bg-[#16A34A]/10 text-[#16A34A]"
+                      : "border-transparent bg-[var(--text-primary)] text-[var(--bg-base)] hover:opacity-90"
+                  }`}
                 >
                   {bundleCopied ? (
                     <Check className="h-3.5 w-3.5" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
-                  {bundleCopied ? "已复制全部链接" : "一键复制安装清单"}
+                  {bundleCopied ? "已复制清单" : "一键复制安装清单"}
                 </button>
                 <Link
                   href={`/tutorials/${currentBundle.tutorialSlug}`}
@@ -300,7 +316,10 @@ function SoftwareCatalog() {
             </div>
 
             {/* Right: 3 Recommended Official Tools */}
-            <div className="grid gap-3 sm:grid-cols-3 lg:col-span-8">
+            <div
+              key={selectedMajor}
+              className="pane-reveal grid gap-3 sm:grid-cols-3 lg:col-span-8"
+            >
               {bundleItems.map((sw, i) => (
                 <div
                   key={sw.id}

@@ -14,6 +14,7 @@ import {
   CommunitySheet,
   type CommunityTab,
 } from "@/components/CommunitySheet";
+import { CommandPalette } from "@/components/CommandPalette";
 
 type Theme = "light" | "dark";
 
@@ -22,6 +23,7 @@ interface AppContextValue {
   toggleTheme: () => void;
   showToast: (message: string) => void;
   openCommunitySheet: (tab?: CommunityTab) => void;
+  openCommandPalette: () => void;
   detectedOS: string;
 }
 
@@ -30,6 +32,7 @@ const AppContext = createContext<AppContextValue>({
   toggleTheme: () => {},
   showToast: () => {},
   openCommunitySheet: () => {},
+  openCommandPalette: () => {},
   detectedOS: "",
 });
 
@@ -43,6 +46,19 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [detectedOS, setDetectedOS] = useState<string>("");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sheetTab, setSheetTab] = useState<CommunityTab>("study");
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  // Global Cmd/Ctrl+K listener (SpaceDesign Command Palette DNA)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("atelier-theme") as Theme | null;
@@ -90,12 +106,32 @@ export function Providers({ children }: { children: React.ReactNode }) {
     setSheetOpen(true);
   }, []);
 
+  const openCommandPalette = useCallback(() => {
+    setCmdOpen(true);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <AppContext.Provider
-        value={{ theme, toggleTheme, showToast, openCommunitySheet, detectedOS }}
+        value={{
+          theme,
+          toggleTheme,
+          showToast,
+          openCommunitySheet,
+          openCommandPalette,
+          detectedOS,
+        }}
       >
         {children}
+
+        {/* Global Cmd/Ctrl+K Command Palette (SpaceDesign DNA) */}
+        <CommandPalette
+          isOpen={cmdOpen}
+          onClose={() => setCmdOpen(false)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenCommunity={openCommunitySheet}
+        />
 
         {/* Global Non-Interrupting Liquid Glass BottomSheet */}
         <CommunitySheet

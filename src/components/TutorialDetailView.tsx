@@ -153,10 +153,12 @@ export function TutorialDetailView({ tut }: { tut: TutorialItem }) {
                       }`}
                     >
                       <div className="flex items-start gap-4">
-                        {/* Accessible Step Completion Checkbox Button */}
+                        {/* SpaceDesign `motion-step-check-strike` Badge */}
                         <motion.button
                           type="button"
                           whileTap={TAP_FEEDBACK_PILL}
+                          animate={{ scale: isDone ? [1, 1.16, 1] : 1 }}
+                          transition={{ duration: 0.34, ease: [0.34, 1.56, 0.64, 1] }}
                           aria-pressed={isDone}
                           aria-label={
                             isDone
@@ -167,9 +169,9 @@ export function TutorialDetailView({ tut }: { tut: TutorialItem }) {
                             e.stopPropagation();
                             toggleComplete(step.number);
                           }}
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold transition-colors duration-200 ${
                             isDone
-                              ? "bg-[var(--accent)] text-white shadow-md"
+                              ? "bg-[#16A34A] text-white shadow-[0_6px_16px_-6px_rgba(22,163,74,0.65)]"
                               : isFocused
                                 ? "bg-[var(--text-primary)] text-[var(--bg-base)]"
                                 : "bg-black/5 text-[var(--text-primary)] hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15"
@@ -179,9 +181,9 @@ export function TutorialDetailView({ tut }: { tut: TutorialItem }) {
                             {isDone ? (
                               <motion.span
                                 key="done"
-                                initial={{ scale: 0.5, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.5, opacity: 0 }}
+                                initial={{ scale: 0.3, rotate: -20, opacity: 0 }}
+                                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                                exit={{ scale: 0.3, opacity: 0 }}
                                 transition={APPLE_SPRING_SNAPPY}
                               >
                                 <Check className="h-4 w-4 stroke-[2.8]" />
@@ -189,9 +191,9 @@ export function TutorialDetailView({ tut }: { tut: TutorialItem }) {
                             ) : (
                               <motion.span
                                 key="num"
-                                initial={{ scale: 0.8, opacity: 0 }}
+                                initial={{ scale: 0.5, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.8, opacity: 0 }}
+                                exit={{ scale: 0.5, opacity: 0 }}
                                 transition={APPLE_SPRING_SNAPPY}
                               >
                                 {step.number}
@@ -201,16 +203,29 @@ export function TutorialDetailView({ tut }: { tut: TutorialItem }) {
                         </motion.button>
 
                         <div className="flex-1">
-                          <h3
-                            className={`text-base font-bold transition-colors ${
+                          <h3 className="text-base font-bold">
+                            <span
+                              className={`relative inline-block transition-colors duration-240 ${
+                                isDone
+                                  ? "text-[var(--text-tertiary)]"
+                                  : "text-[var(--text-primary)]"
+                              }`}
+                            >
+                              {step.title}
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute left-0 top-[52%] h-[1.5px] bg-[var(--text-tertiary)] transition-[width] duration-240 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                style={{ width: isDone ? "100%" : "0%" }}
+                              />
+                            </span>
+                          </h3>
+                          <p
+                            className={`mt-2 text-sm leading-relaxed transition-opacity duration-240 ${
                               isDone
-                                ? "text-[var(--text-tertiary)] line-through"
-                                : "text-[var(--text-primary)]"
+                                ? "text-[var(--text-tertiary)] opacity-75"
+                                : "text-[var(--text-secondary)] opacity-100"
                             }`}
                           >
-                            {step.title}
-                          </h3>
-                          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                             {step.detail}
                           </p>
                           {step.tip && (
