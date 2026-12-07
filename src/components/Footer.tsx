@@ -3,7 +3,7 @@ import { StudioBrandLogo } from "@/components/StudioBrandLogo";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-[var(--line)] px-4 py-10 sm:px-6">
+    <footer className="mt-20 border-t border-[var(--line)] px-4 pb-24 pt-10 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <StudioBrandLogo className="h-5 w-5" colorful />

@@ -15,6 +15,7 @@ import {
   type CommunityTab,
 } from "@/components/CommunitySheet";
 import { CommandPalette } from "@/components/CommandPalette";
+import { FloatingDock } from "@/components/FloatingDock";
 
 type Theme = "light" | "dark";
 
@@ -141,10 +142,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
           onCopied={showToast}
         />
 
+        {/* Global SpaceDesign Magnetic Floating Dock */}
+        <FloatingDock hidden={cmdOpen || sheetOpen} />
+
         {/* Non-intrusive iOS 27 Liquid Glass Toast */}
         <div
           aria-live="polite"
-          className="pointer-events-none fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 px-4"
+          className="pointer-events-none fixed bottom-20 left-1/2 z-[110] -translate-x-1/2 px-4"
         >
           <AnimatePresence>
             {toast && (

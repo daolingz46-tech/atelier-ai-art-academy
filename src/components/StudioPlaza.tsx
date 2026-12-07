@@ -7,6 +7,7 @@ import { SOFTWARE_LIST } from "@/data/software";
 import { TUTORIAL_LIST } from "@/data/tutorials";
 import { useApp } from "@/components/Providers";
 import { logoUrl } from "@/components/CosmosStudioHero";
+import { useLiquidSheen } from "@/components/useLiquidSheen";
 
 type PlazaTab = "all" | "ai" | "software" | "tutorials";
 
@@ -237,6 +238,7 @@ const ALL_CARDS: PlazaCardItem[] = [
 
 export function StudioPlaza() {
   const { showToast } = useApp();
+  const { onPointerMove } = useLiquidSheen();
   const [activeTab, setActiveTab] = useState<PlazaTab>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -332,7 +334,8 @@ export function StudioPlaza() {
                 return (
                   <article
                     key={item.id}
-                    className="studio-card flex min-w-0 flex-col justify-between overflow-hidden rounded-[20px] p-4 sm:p-5"
+                    onPointerMove={onPointerMove}
+                    className="studio-card glass-sheen flex min-w-0 flex-col justify-between overflow-hidden rounded-[20px] p-4 sm:p-5"
                   >
                     <div className="min-w-0">
                       {/* Top Row: Real Circular/Squircle Official Logo + Title + Meta */}
@@ -381,7 +384,7 @@ export function StudioPlaza() {
                         <button
                           type="button"
                           onClick={() => handleCopy(item)}
-                          className={`inline-flex h-7 min-w-[70px] items-center justify-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
+                          className={`inline-flex h-7 min-w-[74px] items-center justify-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
                             copied
                               ? "border-[#16A34A] bg-[#16A34A]/10 text-[#16A34A]"
                               : "border-[var(--line)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--line-strong)] hover:bg-[var(--surface-soft)]"

@@ -16,7 +16,14 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/Providers";
 import { logoUrl } from "@/components/CosmosStudioHero";
+import { useLiquidSheen } from "@/components/useLiquidSheen";
 import { APPLE_EASE, TAP_FEEDBACK_PILL } from "@/lib/motion";
+
+const POSTER_PRESETS = [
+  "2026 美院毕业展",
+  "数媒交互结课展",
+  "产品设计答辩海报",
+] as const;
 
 const VIDEO_SHOTS = [
   {
@@ -90,10 +97,12 @@ const GIF_PRESETS = [
 
 export default function ToolsLabPage() {
   const { openCommunitySheet, showToast } = useApp();
+  const { onPointerMove } = useLiquidSheen();
 
-  // Stage 1: 3D Exploded Poster Layers
+  // Stage 1: 3D Exploded Poster Layers + Live Editable Text Layer
   const [exploded, setExploded] = useState(true);
   const [activeLayer, setActiveLayer] = useState<"bg" | "svg" | "text">("text");
+  const [posterTitle, setPosterTitle] = useState<string>("2026 美院毕业展");
 
   // Stage 2: Video Timeline & LUT Grade
   const [activeShotIdx, setActiveShotIdx] = useState(0);
@@ -151,11 +160,14 @@ export default function ToolsLabPage() {
         {/* === Asymmetric Bento Interactive Playground === */}
         <section className="mt-10 grid gap-5 lg:grid-cols-12">
           {/* STAGE 1 (7 Cols Hero): 3D Exploded Layer Poster Workbench */}
-          <article className="studio-card flex flex-col justify-between overflow-hidden rounded-[28px] p-5 sm:p-7 lg:col-span-7">
+          <article
+            onPointerMove={onPointerMove}
+            className="studio-card glass-sheen flex flex-col justify-between overflow-hidden rounded-[28px] p-5 sm:p-7 lg:col-span-7"
+          >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                  <span className="whitespace-nowrap rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)]">
                     LAB 01 · 最受欢迎
                   </span>
                   <span className="text-xs text-[var(--text-tertiary)]">
@@ -329,11 +341,11 @@ export default function ToolsLabPage() {
                       <span className="inline-flex items-center gap-1 font-mono text-[9px] text-[#93c5fd]">
                         <Type className="h-2.5 w-2.5" /> L3 · TEXT_EDITABLE
                       </span>
-                      <p className="mt-1 text-base font-bold leading-tight text-white">
-                        2026 美院毕业展
+                      <p className="mt-1 truncate text-base font-bold leading-tight text-white">
+                        {posterTitle.trim() || "2026 美院毕业展"}
                       </p>
                       <p className="mt-0.5 text-[10px] text-white/70">
-                        老师让改字？30 秒直接改
+                        老师让改字？下方直接实时输入
                       </p>
                     </div>
                   </div>
@@ -410,6 +422,46 @@ export default function ToolsLabPage() {
                   );
                 })}
               </div>
+              {/* Live Editable L3 Typography Sandbox Bar */}
+              <div className="mt-3 flex flex-col gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)]/70 p-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <label className="flex min-w-0 flex-1 items-center gap-2 text-xs">
+                  <span className="shrink-0 rounded-md bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent)]">
+                    L3 实时改字
+                  </span>
+                  <input
+                    type="text"
+                    value={posterTitle}
+                    maxLength={18}
+                    onFocus={() => setActiveLayer("text")}
+                    onChange={(e) => {
+                      setPosterTitle(e.target.value);
+                      setActiveLayer("text");
+                    }}
+                    placeholder="输入你的展览 / 作业标题..."
+                    aria-label="实时编辑 3D 海报 L3 文字层标题"
+                    className="w-full min-w-0 bg-transparent text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                  />
+                </label>
+                <div className="flex flex-wrap items-center gap-1">
+                  {POSTER_PRESETS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => {
+                        setPosterTitle(preset);
+                        setActiveLayer("text");
+                      }}
+                      className={`rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                        posterTitle === preset
+                          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                          : "border-[var(--line)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
@@ -436,10 +488,13 @@ export default function ToolsLabPage() {
           </article>
 
           {/* STAGE 2 (5 Cols): Interactive Filmstrip & DaVinci LUT Grade Preview */}
-          <article className="studio-card flex flex-col justify-between overflow-hidden rounded-[28px] p-5 sm:p-7 lg:col-span-5">
+          <article
+            onPointerMove={onPointerMove}
+            className="studio-card glass-sheen flex flex-col justify-between overflow-hidden rounded-[28px] p-5 sm:p-7 lg:col-span-5"
+          >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--surface-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]">
                   <Film className="h-3.5 w-3.5 text-[var(--accent)]" />
                   LAB 02 · AI 短片
                 </span>
@@ -506,7 +561,11 @@ export default function ToolsLabPage() {
                     type="button"
                     whileTap={TAP_FEEDBACK_PILL}
                     onClick={copyShotPrompt}
-                    className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md hover:bg-white/25"
+                    className={`inline-flex min-w-[116px] items-center justify-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium backdrop-blur-md transition-colors ${
+                      copiedPrompt
+                        ? "bg-[#16A34A] text-white"
+                        : "bg-white/15 text-white hover:bg-white/25"
+                    }`}
                   >
                     {copiedPrompt ? (
                       <Check className="h-3 w-3" />
@@ -568,11 +627,14 @@ export default function ToolsLabPage() {
           </article>
 
           {/* STAGE 3 (12 Cols Wide Showcase): Interactive AI GIF Sticker Studio */}
-          <article className="studio-card overflow-hidden rounded-[28px] p-5 sm:p-7 lg:col-span-12">
+          <article
+            onPointerMove={onPointerMove}
+            className="studio-card glass-sheen overflow-hidden rounded-[28px] p-5 sm:p-7 lg:col-span-12"
+          >
             <div className="grid items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[var(--surface-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]">
+                  <span className="whitespace-nowrap rounded-full bg-[var(--surface-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]">
                     LAB 03 · 接单实战
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs text-[var(--text-tertiary)]">

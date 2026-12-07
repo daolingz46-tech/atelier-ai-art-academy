@@ -5,9 +5,11 @@ import { useState } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { ANNOUNCEMENTS } from "@/data/upgrade";
 import { useApp } from "@/components/Providers";
+import { useLiquidSheen } from "@/components/useLiquidSheen";
 
 export function HomeSections() {
   const { showToast } = useApp();
+  const { onPointerMove } = useLiquidSheen();
   const [activeGroup, setActiveGroup] = useState<"study" | "upgrade">("study");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -31,26 +33,38 @@ export function HomeSections() {
                 专升本动态与答疑安排
               </h2>
 
-              <div className="mt-6 space-y-3">
-                {ANNOUNCEMENTS.map((ann) => (
+              {/* SpaceDesign `comp-changelog-card` Date Timeline */}
+              <div className="mt-6 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)]/50">
+                {ANNOUNCEMENTS.map((ann, idx) => (
                   <div
                     key={ann.id}
-                    className="rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)]/70 p-4"
+                    className="grid gap-2 p-4 sm:grid-cols-[108px_1fr] sm:items-start sm:gap-4"
                   >
-                    <div className="flex items-center gap-2.5 text-xs">
-                      <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-medium text-[var(--text-primary)] ring-1 ring-[var(--line)]">
-                        {ann.tag}
-                      </span>
-                      <span className="font-mono tabular-nums text-[var(--text-tertiary)]">
+                    <div className="flex items-center gap-2 sm:pt-0.5">
+                      <span
+                        className={`h-2 w-2 shrink-0 rounded-full ${
+                          idx === 0
+                            ? "bg-[var(--accent)] ring-4 ring-[var(--accent-soft)]"
+                            : "bg-[var(--text-tertiary)]/50"
+                        }`}
+                      />
+                      <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-tertiary)]">
                         {ann.date}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
-                      {ann.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {ann.detail}
-                    </p>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)] ring-1 ring-[var(--line)]">
+                          {ann.tag}
+                        </span>
+                        <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                          {ann.title}
+                        </h3>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {ann.detail}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -80,8 +94,9 @@ export function HomeSections() {
                 return (
                   <div
                     key={g.key}
+                    onPointerMove={onPointerMove}
                     onClick={() => setActiveGroup(g.key)}
-                    className={`cursor-pointer rounded-2xl border p-5 transition-all ${
+                    className={`glass-sheen cursor-pointer overflow-hidden rounded-2xl border p-5 transition-all ${
                       selected
                         ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)] shadow-md"
                         : "border-[var(--line)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--line-strong)]"
@@ -115,10 +130,12 @@ export function HomeSections() {
                       <button
                         type="button"
                         onClick={() => copyKeyword(g.key, g.keyword)}
-                        className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-opacity hover:opacity-90 ${
-                          selected
-                            ? "bg-[var(--bg-base)] text-[var(--text-primary)]"
-                            : "bg-[var(--text-primary)] text-[var(--bg-base)]"
+                        className={`inline-flex h-8 min-w-[128px] items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-all ${
+                          copied
+                            ? "border-[#16A34A] bg-[#16A34A] text-white"
+                            : selected
+                              ? "border-transparent bg-[var(--bg-base)] text-[var(--text-primary)] hover:opacity-90"
+                              : "border-transparent bg-[var(--text-primary)] text-[var(--bg-base)] hover:opacity-90"
                         }`}
                       >
                         {copied ? (

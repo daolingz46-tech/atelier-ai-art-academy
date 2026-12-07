@@ -5,6 +5,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Layers, Clock, ChevronDown } from "lucide-react";
 import { InteractivePosterCompare } from "@/components/InteractivePosterCompare";
+import { FlipMetricCards } from "@/components/FlipMetricCards";
 import { useLiquidSheen } from "@/components/useLiquidSheen";
 import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
@@ -103,6 +104,9 @@ export function HeroManifesto() {
             看完整展板转 PSD/SVG 教程 →
           </Link>
         </div>
+
+        {/* SpaceDesign 3D Flip Metric Teasers (Click any card to flip 180°) */}
+        <FlipMetricCards className="mb-6" />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
