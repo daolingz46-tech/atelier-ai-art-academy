@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* SpaceDesign-inspired 90:10 Architectural Neutral + Cobalt Accent */
@@ -230,6 +231,160 @@
     .dark .studio-card:hover {
       box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65);
     }
+  }
+
+  /* Apple iOS 26 / macOS Liquid Glass Floating Dock (SpaceDesign Apple + Liquid Glass DNA) */
+  .apple-liquid-dock {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(244, 247, 253, 0.62) 100%
+    );
+    backdrop-filter: blur(28px) saturate(195%);
+    -webkit-backdrop-filter: blur(28px) saturate(195%);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+      inset 0 -1px 1px rgba(15, 23, 42, 0.06),
+      0 0 0 1px rgba(15, 23, 42, 0.08),
+      0 18px 42px -12px rgba(15, 23, 42, 0.16),
+      0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  }
+
+  .dark .apple-liquid-dock {
+    background: linear-gradient(
+      180deg,
+      rgba(36, 40, 52, 0.74) 0%,
+      rgba(18, 20, 27, 0.66) 100%
+    );
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 22px 48px -12px rgba(0, 0, 0, 0.65),
+      0 6px 16px -4px rgba(0, 0, 0, 0.4);
+  }
+
+  .apple-liquid-dock::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      170px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.65),
+      rgba(0, 113, 227, 0.08) 45%,
+      transparent 72%
+    );
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark .apple-liquid-dock::before {
+    background: radial-gradient(
+      170px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.18),
+      rgba(59, 130, 246, 0.12) 45%,
+      transparent 72%
+    );
+  }
+
+  .apple-liquid-dock::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 1px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.92) 24%,
+      rgba(255, 255, 255, 0.92) 76%,
+      transparent
+    );
+  }
+
+  .dark .apple-liquid-dock::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.34) 24%,
+      rgba(255, 255, 255, 0.34) 76%,
+      transparent
+    );
+  }
+
+  .apple-liquid-active-pill {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(241, 245, 252, 0.86) 100%
+    );
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 1),
+      inset 0 -1px 0.5px rgba(15, 23, 42, 0.05),
+      0 2px 8px -2px rgba(15, 23, 42, 0.12),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .dark .apple-liquid-active-pill {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0.5px rgba(0, 0, 0, 0.3),
+      0 4px 12px -2px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .apple-liquid-hover-pill {
+    background: rgba(15, 23, 42, 0.055);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .dark .apple-liquid-hover-pill {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .apple-liquid-cta {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1d8fff 0%, #0071e3 54%, #005cc8 100%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.58),
+      inset 0 -1px 2px rgba(0, 42, 102, 0.36),
+      0 6px 16px -4px rgba(0, 113, 227, 0.46),
+      0 0 0 1px rgba(0, 113, 227, 0.28);
+  }
+
+  .apple-liquid-cta::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 1px;
+    height: 44%;
+    border-radius: 999px;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0)
+    );
+  }
+}
+
+@media (hover: hover) {
+  .apple-liquid-dock:hover::before {
+    opacity: 1;
   }
 }
 
